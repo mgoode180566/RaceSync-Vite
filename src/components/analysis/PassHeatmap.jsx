@@ -27,8 +27,7 @@ function HeatCell({ pass, baseline, name, onSelect }) {
 export function PassHeatmap({ passes, base, order, names, onSelect }) {
   const groups = groupPasses(passes, order),
     times = lapTimes(groups, order),
-    bestLap = fastest(times.map((t) => t.lap)),
-    bestCorners = fastest(times.map((t) => t.corners));
+    bestLap = fastest(times.map((t) => t.lap));
   return (
     <section>
       <h2>Pass heatmap</h2>
@@ -36,9 +35,7 @@ export function PassHeatmap({ passes, base, order, names, onSelect }) {
         Seconds against each reference median. Rows follow recorded corner order
         and can include partial circuits. Select a cell to compare that pass.
         Lap time runs between consecutive crossings of the first corner's entry
-        gate, so a session's last lap has none. Corner total adds the timed
-        corners and leaves out the stretch between the last and first corner.
-        Fastest laps are highlighted.
+        gate, so a session's last lap has none. The fastest lap is highlighted.
       </p>
       <div className="scroll">
         <table>
@@ -46,7 +43,6 @@ export function PassHeatmap({ passes, base, order, names, onSelect }) {
             <tr>
               <th>Lap</th>
               <th>Lap time</th>
-              <th>Corner total</th>
               {order.map((i, j) => (
                 <th key={i} title={names[i]}>
                   {j + 1}
@@ -59,7 +55,6 @@ export function PassHeatmap({ passes, base, order, names, onSelect }) {
               <tr key={j}>
                 <td>{j + 1}</td>
                 <LapTimeCell value={times[j].lap} best={bestLap} />
-                <LapTimeCell value={times[j].corners} best={bestCorners} />
                 {order.map((i) => (
                   <HeatCell
                     key={i}
